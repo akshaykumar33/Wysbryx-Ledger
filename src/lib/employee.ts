@@ -1,5 +1,5 @@
 const EMPLOYEES = [
-  { name: "Aadil raza", email: "aadil@wysbryx.com", dob: "1999-12-19", startDate: "2025-07-28" },
+  { name: "Aadil Raza", email: "aadil@wysbryx.com", dob: "1999-12-19", startDate: "2025-07-28" },
   { name: "Abhay Singh Negi", email: "abhay@wysbryx.com", dob: "2004-08-12", startDate: "2025-07-01" },
   { name: "Abhijith T", email: "abhijith@wysbryx.com", dob: "1998-12-08", startDate: "2025-04-14" },
   { name: "Aditya Ramachandran", email: "aditya@wysbryx.com", dob: "2001-09-05", startDate: "2024-05-01" },
@@ -10,12 +10,12 @@ const EMPLOYEES = [
   { name: "Ashwin Patil", email: "Ashwin@wysbryx.com", dob: "1999-10-02", startDate: "2025-09-22" },
  
   { name: "Bhavnesh Chamare", email: "bhavnesh@wysbryx.com", dob: "1998-11-22", startDate: "2023-08-07" },
-  { name: "Bhuvan raj DJ", email: "bhuvan@wysbryx.com", dob: "2003-12-15", startDate: "2025-06-23" },
+  { name: "Bhuvan Raj DJ", email: "bhuvan@wysbryx.com", dob: "2003-12-15", startDate: "2025-06-23" },
   { name: "Chinmaya Ranjan Mishra,", email: "chinmaya@wysbryx.com", dob: "1996-01-11", startDate: "2025-02-01" },
   { name: "Deepak Rajat", email: "deepak@wysbryx.com", dob: "2004-03-15", startDate: "2025-07-01" },
-  { name: "Devesh sawarkar", email: "devesh@wysbryx.com", dob: "2001-10-03", startDate: "2025-09-08" },
+  { name: "Devesh Sawarkar", email: "devesh@wysbryx.com", dob: "2001-10-03", startDate: "2025-09-08" },
   { name: "Dhaval", email: "dhaval@wysbryx.com", dob: "2001-01-15", startDate: "2025-01-15" },
-  { name: "DHRITIMAN NATH", email: "Dhritiman@wysbryx.com", dob: "2001-11-18", startDate: "2025-10-15" },
+  { name: "Dhritiman Nath", email: "Dhritiman@wysbryx.com", dob: "2001-11-18", startDate: "2025-10-15" },
    { name: "Dinesh Kumar JV", email: "dinesh@wysbryx.com", dob: "2004-01-26", startDate: "2025-10-27" },
   
   { name: "Garaga Gowtham Raj", email: "gowtham@wysbryx.com", dob: "2004-05-22", startDate: "2025-10-13" },
@@ -37,7 +37,7 @@ const EMPLOYEES = [
   { name: "Rohit Sharma", email: "rohit.s@wysbryx.com", dob: "1999-05-27", startDate: "2026-01-01" },
   
   { name: "Sahil Upadhyay", email: "sahil@wysbryx.com", dob: "2002-10-15", startDate: "2025-09-01" },
-  { name: "Sandeep kumar", email: "sandeep@wysbryx.com", dob: "2003-09-17", startDate: "2025-06-23" },
+  { name: "Sandeep Kumar", email: "sandeep@wysbryx.com", dob: "2003-09-17", startDate: "2025-06-23" },
   { name: "Shikar Shukla", email: "Shikar@wysbryx.com", dob: "2003-02-18", startDate: "2025-10-27" },
   { name: "Shreyas Shetty", email: "shreyas@wysbryx.com", dob: "2003-10-30", startDate: "2025-01-01" },
   { name: "Shubham Rathod", email: "Shubham@wysbryx.com", dob: "1999-03-15", startDate: "2025-08-01" },
