@@ -13,8 +13,13 @@ export interface EmployeeCandidate {
   avatarSeed: string;
 }
 
+// People who have left the organisation. They stay in the raw list so
+// everyone else's id (which includes their list position) is unchanged, but
+// they are hidden everywhere. Their past reviews remain in the database.
+export const FORMER_EMPLOYEE_EMAILS = new Set(["chinmaya@wysbryx.com", "rohit.s@wysbryx.com", "bharath@wysbryx.com"]);
+
 // Convert raw employees into normalized candidate objects
-export const ALL_CANDIDATES: EmployeeCandidate[] = EMPLOYEES_RAW.map((emp: any, index: number) => {
+export const ALL_CANDIDATES: EmployeeCandidate[] = EMPLOYEES_RAW.map((emp: any, index: number): EmployeeCandidate => {
   const cleanName = emp.name.replace(/,\s*$/, "").trim();
   const id = `emp_${index + 1}_${cleanName.toLowerCase().replace(/[^a-z0-9]/g, "_")}`;
   
@@ -36,7 +41,7 @@ export const ALL_CANDIDATES: EmployeeCandidate[] = EMPLOYEES_RAW.map((emp: any, 
     status: index % 4 === 0 ? "Completed" : index % 3 === 0 ? "In Review" : "Active",
     avatarSeed: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(cleanName)}`,
   };
-});
+}).filter((c) => !FORMER_EMPLOYEE_EMAILS.has(c.email));
 
 // Authorized Evaluators List
 export const ALLOWED_EVALUATORS = [
