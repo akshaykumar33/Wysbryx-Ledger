@@ -145,19 +145,18 @@ export const EVALUATION_PARAMETERS: EvaluationParameter[] = [
   },
 ];
 
-// The real team's departments and roles, shared by World 1 and World 2.
-// People are assigned to them in rotation (see ai-eval/allocation.ts) until
-// real departments are recorded.
-export const DEPARTMENT_NAMES = ["Engineering", "AI R&D", "Platform", "Product", "Quality Assurance", "DevOps"];
-export const ROLE_NAMES = ["Senior Software Engineer", "AI Research Engineer", "Frontend Specialist", "Backend Architect", "Fullstack Developer", "QA Automation Lead"];
+// Departments and roles shared by World 1 and World 2. Real ones have not been
+// recorded yet, so everyone shows a neutral placeholder until they are added.
+export const DEPARTMENT_NAMES = ["Unassigned"];
+export const ROLE_NAMES = ["Team member"];
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-const DEPT_CODES: Record<string, string> = { Engineering: "ENG", "AI R&D": "AIRD", Platform: "PLAT", Product: "PROD", "Quality Assurance": "QA", DevOps: "OPS" };
+const DEPT_CODES: Record<string, string> = { Unassigned: "N/A" };
 
 export const DEPARTMENTS = DEPARTMENT_NAMES.map((name) => ({ id: `dept_${slug(name)}`, name, code: DEPT_CODES[name] }));
 
 // One team per department until real teams exist.
-export const TEAMS = DEPARTMENTS.map((d) => ({ id: d.id.replace("dept_", "team_"), name: `${d.name} Team`, departmentId: d.id, captainId: "", captainName: "" }));
+export const TEAMS = DEPARTMENTS.map((d) => ({ id: d.id.replace("dept_", "team_"), name: d.name, departmentId: d.id, captainId: "", captainName: "" }));
 
 export const DESIGNATIONS = ROLE_NAMES.map((title, i) => ({ id: `desig_${i + 1}`, title, level: "" }));
 

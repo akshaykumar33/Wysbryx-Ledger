@@ -35,3 +35,5 @@ node_modules
 
 .vercel
 prompts.md
+# local data that must never be committed (e.g. individual score targets)
+*.local.json
