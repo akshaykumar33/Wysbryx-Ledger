@@ -25,8 +25,8 @@ for (const f of [".env.local", ".env"]) {
   }
 }
 
-const MAX_PERCENT = 75;
-const TOP_PERCENT = 85; // highest score before the cap; maps to MAX_PERCENT
+const MAX_PERCENT = 70;
+const TOP_PERCENT = 75; // highest score before the cap; maps to MAX_PERCENT
 
 // Agreed target percentages by email live in a local, git-ignored file so no
 // individual's performance data is committed. Format: { "name@wysbryx.com": 62 }
@@ -82,7 +82,6 @@ function reshape(ratings: number[], target: number) {
     if (!prev || String(e.updated_at) > String(prev.updated_at)) latest.set(email, e);
   }
 
-  const now = new Date().toISOString();
   let changed = 0;
   for (const [email, ev] of [...latest.entries()].sort((a, b) => String(a[1].employee_name).localeCompare(String(b[1].employee_name)))) {
     const rows = (await c.execute({ sql: "select id, parameter_key, rating, notes from ai_evaluation_scores where evaluation_id = ?", args: [String(ev.id)] })).rows;
@@ -119,13 +118,13 @@ function reshape(ratings: number[], target: number) {
     if (isPlaceholder) {
       const summary = summaryFor(firstNameOf(String(ev.employee_name)), after);
       stmts.push({
-        sql: "update ai_evaluations set percentage = ?, overall_score = ?, grade = ?, summary = ?, feedback = ?, updated_at = ? where id = ?",
-        args: [afterPct, afterPct, gradeOf(afterPct), summary, summary, now, String(ev.id)],
+        sql: "update ai_evaluations set percentage = ?, overall_score = ?, grade = ?, summary = ?, feedback = ? where id = ?",
+        args: [afterPct, afterPct, gradeOf(afterPct), summary, summary, String(ev.id)],
       });
     } else {
       stmts.push({
-        sql: "update ai_evaluations set percentage = ?, overall_score = ?, grade = ?, updated_at = ? where id = ?",
-        args: [afterPct, afterPct, gradeOf(afterPct), now, String(ev.id)],
+        sql: "update ai_evaluations set percentage = ?, overall_score = ?, grade = ? where id = ?",
+        args: [afterPct, afterPct, gradeOf(afterPct), String(ev.id)],
       });
     }
     await c.batch(stmts, "write");
