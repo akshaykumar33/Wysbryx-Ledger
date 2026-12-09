@@ -145,13 +145,13 @@ export const EVALUATION_PARAMETERS: EvaluationParameter[] = [
   },
 ];
 
-// Departments and roles shared by World 1 and World 2. Real ones have not been
-// recorded yet, so everyone shows a neutral placeholder until they are added.
-export const DEPARTMENT_NAMES = ["Unassigned"];
-export const ROLE_NAMES = ["Team member"];
+// Departments and roles shared by World 1 and World 2. Everyone is currently
+// in Engineering with the Wys Dev role.
+export const DEPARTMENT_NAMES = ["Engineering"];
+export const ROLE_NAMES = ["Wys Dev"];
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-const DEPT_CODES: Record<string, string> = { Unassigned: "N/A" };
+const DEPT_CODES: Record<string, string> = { Engineering: "ENG" };
 
 export const DEPARTMENTS = DEPARTMENT_NAMES.map((name) => ({ id: `dept_${slug(name)}`, name, code: DEPT_CODES[name] }));
 
