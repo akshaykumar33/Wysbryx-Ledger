@@ -39,7 +39,7 @@ export async function getRealEngineers({ includeArchived = false } = {}) {
       departmentId: departmentIdFor(c.department),
       departmentName: c.department,
       teamId: teamIdFor(c.department),
-      teamName: `${c.department} Team`,
+      teamName: c.department,
       designation: c.role,
       designationId: c.role,
       managerName: "",

@@ -23,7 +23,7 @@ export const ALL_CANDIDATES: EmployeeCandidate[] = EMPLOYEES_RAW.map((emp: any, 
   const cleanName = emp.name.replace(/,\s*$/, "").trim();
   const id = `emp_${index + 1}_${cleanName.toLowerCase().replace(/[^a-z0-9]/g, "_")}`;
   
-  // Deterministic department assignment based on index
+  // Placeholder department and role until real ones are recorded
   const departments = DEPARTMENT_NAMES;
   const roles = ROLE_NAMES;
 

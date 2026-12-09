@@ -32,8 +32,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "aadil": {
     candidateName: "Aadil raza",
     aliases: ["aadil raza", "aadil", "adil", "adil raza"],
-    role: "AI Research Engineer",
-    department: "AI R&D",
     overallScore: 85,
     percentage: 85,
     grade: "AI Master",
@@ -103,8 +101,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "rohit_jacob": {
     candidateName: "Rohit Jacob",
     aliases: ["rohit jacob", "rohit@wysbryx.com"],
-    role: "Fullstack Developer",
-    department: "Platform",
     overallScore: 33,
     percentage: 33,
     grade: "AI Novice",
@@ -174,8 +170,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "sunil": {
     candidateName: "Sunil P",
     aliases: ["sunil p", "sunil"],
-    role: "Backend Architect",
-    department: "Platform",
     overallScore: 25,
     percentage: 25,
     grade: "AI Resistant",
@@ -245,8 +239,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "dhaval": {
     candidateName: "Dhaval",
     aliases: ["dhaval", "dhaval@wysbryx.com"],
-    role: "Senior Software Engineer",
-    department: "Engineering",
     overallScore: 85,
     percentage: 85,
     grade: "AI Master",
@@ -316,8 +308,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "deepak": {
     candidateName: "Deepak Rajat",
     aliases: ["deepak rajat", "deepak rajput", "deepak"],
-    role: "Backend Architect",
-    department: "Engineering",
     overallScore: 50,
     percentage: 50,
     grade: "AI Practitioner",
@@ -387,8 +377,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "bharath": {
     candidateName: "V Bharath Jinda",
     aliases: ["v bharath jinda", "bharath jinda", "bharath"],
-    role: "Senior Software Engineer",
-    department: "Platform",
     overallScore: 0,
     percentage: 0,
     grade: "Not Evaluated",
@@ -411,8 +399,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "vishwesh": {
     candidateName: "Sigireddy Viswesh",
     aliases: ["sigireddy viswesh", "viswesh", "vishwesh"],
-    role: "Fullstack Developer",
-    department: "Engineering",
     overallScore: 0,
     percentage: 0,
     grade: "Not Evaluated",
@@ -435,8 +421,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "bhavnesh": {
     candidateName: "Bhavnesh Chamare",
     aliases: ["bhavnesh chamare", "bhavnesh"],
-    role: "AI Research Engineer",
-    department: "AI R&D",
     overallScore: 78,
     percentage: 78,
     grade: "AI Power User",
@@ -505,8 +489,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "surendra": {
     candidateName: "Surendra Kumar Patel",
     aliases: ["surendra kumar patel", "surendra patel", "surendra"],
-    role: "Frontend Specialist",
-    department: "Platform",
     overallScore: 72,
     percentage: 72,
     grade: "AI Power User",
@@ -576,8 +558,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "prem": {
     candidateName: "Prem Manchina",
     aliases: ["prem manchina", "prem"],
-    role: "Fullstack Developer",
-    department: "Platform",
     overallScore: 74,
     percentage: 74,
     grade: "AI Power User",
@@ -646,8 +626,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "umesh": {
     candidateName: "Umesh Prasad",
     aliases: ["umesh prasad", "umesh"],
-    role: "QA Automation Lead",
-    department: "Quality Assurance",
     overallScore: 79,
     percentage: 79,
     grade: "AI Power User",
@@ -715,8 +693,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "jeremia": {
     candidateName: "Jeremia Sunny",
     aliases: ["jeremia sunny", "jeremiah sunny", "jeremia", "jeremiah"],
-    role: "Senior Software Engineer",
-    department: "Engineering",
     overallScore: 76,
     percentage: 76,
     grade: "AI Power User",
@@ -785,8 +761,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "himanshu": {
     candidateName: "Himanshu Verma",
     aliases: ["himanshu verma", "himanshu"],
-    role: "AI Research Engineer",
-    department: "AI R&D",
     overallScore: 75,
     percentage: 75,
     grade: "AI Power User",
@@ -855,8 +829,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "parmeshwar": {
     candidateName: "Parmeshwar R",
     aliases: ["parmeshwar r", "parameswar r", "parmeshwar", "parameswar"],
-    role: "QA Automation Lead",
-    department: "Quality Assurance",
     overallScore: 77,
     percentage: 77,
     grade: "AI Power User",
@@ -925,8 +897,6 @@ export const TEAM_NOTES_PROFILES: Record<string, TeamEvaluationProfile> = {
   "harsh": {
     candidateName: "Harsh Raj",
     aliases: ["harsh raj", "harsh"],
-    role: "Senior Software Engineer",
-    department: "Engineering",
     overallScore: 78,
     percentage: 78,
     grade: "AI Power User",
