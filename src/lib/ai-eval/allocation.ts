@@ -16,7 +16,13 @@ export interface EmployeeCandidate {
 // People who have left the organisation. They stay in the raw list so
 // everyone else's id (which includes their list position) is unchanged, but
 // they are hidden everywhere. Their past reviews remain in the database.
-export const FORMER_EMPLOYEE_EMAILS = new Set(["chinmaya@wysbryx.com", "rohit.s@wysbryx.com", "bharath@wysbryx.com"]);
+export const FORMER_EMPLOYEE_EMAILS = new Set([
+  "chinmaya@wysbryx.com",
+  "rohit.s@wysbryx.com",
+  "bharath@wysbryx.com",
+  "harish@wysbryx.com",
+  "abhijith@wysbryx.com",
+]);
 
 // Convert raw employees into normalized candidate objects
 export const ALL_CANDIDATES: EmployeeCandidate[] = EMPLOYEES_RAW.map((emp: any, index: number): EmployeeCandidate => {
