@@ -56,6 +56,7 @@ export function FloatingDock() {
             <Tooltip key={item.href} content={item.label}>
               <Link
                 href={item.href}
+                aria-label={item.label}
                 className={`relative p-2 sm:p-2.5 rounded-xl transition-all flex items-center justify-center group shrink-0 ${
                   !item.mobile ? "hidden sm:flex" : "flex"
                 } ${
@@ -84,6 +85,7 @@ export function FloatingDock() {
         <Tooltip content="Quick Command Palette (Cmd+K)">
           <button
             onClick={() => setCmdOpen(true)}
+            aria-label="Search"
             className="p-2 sm:p-2.5 rounded-xl text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/80 transition-all shrink-0"
           >
             <Search className="w-4 h-4" />
@@ -97,10 +99,11 @@ export function FloatingDock() {
         <Tooltip content="Switch to World 1 (AI Evaluation Engine)">
           <Link
             href="/ai-eval"
+            aria-label="AI evaluation"
             className="flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30 hover:bg-orange-500/20 font-mono font-bold text-xs shadow-xs transition-transform hover:scale-105 shrink-0"
           >
             <Bot className="w-4 h-4 text-orange-400 shrink-0" />
-            <span className="hidden lg:inline">World 1</span>
+            <span className="hidden lg:inline">AI evaluation</span>
           </Link>
         </Tooltip>
 
@@ -108,6 +111,7 @@ export function FloatingDock() {
         <Tooltip content="Launch New Evaluation">
           <Link
             href="/evaluations/new"
+            aria-label="Start a new evaluation"
             className="flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-primary text-primary-foreground font-semibold text-xs shadow-lg shadow-primary/25 hover:opacity-95 transition-transform hover:scale-105 shrink-0"
           >
             <PlusCircle className="w-3.5 h-3.5 shrink-0" />

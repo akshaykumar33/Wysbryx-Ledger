@@ -4,26 +4,31 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98.5%;
+    --background: 28 34% 89%;
     --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
+    --card: 30 50% 97.5%;
     --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
+    --popover: 30 50% 98%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 18 78% 48%; /* Default Wysbryx Burnt Orange #D8561B */
+    --primary: 18 82% 38%; /* Default Wysbryx Burnt Orange #D8561B */
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 4.8% 95.9%;
+    --secondary: 28 34% 93%;
     --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted: 28 34% 93%;
+    --muted-foreground: 24 14% 34%;
     --accent: 18 78% 96%;
-    --accent-foreground: 18 78% 48%;
+    --accent-foreground: 18 82% 34%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 18 78% 48%;
-    --radius: 0.85rem;
+    --border: 28 26% 83%;
+    --input: 28 26% 83%;
+    --ring: 18 82% 38%;
+    --radius: 1.1rem;
+  --shade: 96 58 30;
+  --clay: 0 22px 40px -18px rgb(var(--shade) / 0.42), 0 4px 10px rgb(var(--shade) / 0.1), inset 0 -7px 14px rgb(var(--shade) / 0.12), inset 0 6px 10px rgb(255 255 255 / 0.95);
+  --clay-small: 0 8px 14px -6px rgb(var(--shade) / 0.36), inset 0 -4px 7px rgb(var(--shade) / 0.13), inset 0 3px 5px rgb(255 255 255 / 0.95);
+  --clay-accent: 0 12px 20px -8px rgb(178 66 14 / 0.6), inset 0 -5px 9px rgb(96 28 0 / 0.38), inset 0 4px 6px rgb(255 255 255 / 0.3);
+  --dent: inset 0 4px 9px rgb(var(--shade) / 0.22), inset 0 -3px 5px rgb(255 255 255 / 0.85);
   }
 
   .dark {
@@ -33,7 +38,7 @@
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 5.5%;
     --popover-foreground: 0 0% 98%;
-    --primary: 18 78% 48%; /* Default Wysbryx Burnt Orange #D8561B */
+    --primary: 18 82% 38%; /* Default Wysbryx Burnt Orange #D8561B */
     --primary-foreground: 0 0% 100%;
     --secondary: 240 3.7% 14%;
     --secondary-foreground: 0 0% 98%;
@@ -45,13 +50,13 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
-    --ring: 18 78% 48%;
+    --ring: 18 82% 38%;
   }
 
   /* Dynamic Brand Accent Themes - Impacts Entire Platform */
   :root[data-theme-accent="wysbryx"], html[data-theme-accent="wysbryx"] {
-    --primary: 18 78% 48%;
-    --ring: 18 78% 48%;
+    --primary: 18 82% 38%;
+    --ring: 18 82% 38%;
     --accent: 18 78% 96%;
   }
   :root[data-theme-accent="violet"], html[data-theme-accent="violet"] {
@@ -202,3 +207,36 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary) / 0.7);
 }
+
+/* Clay surfaces for the light theme: lit from above, soft drop below. */
+html:not(.dark) .glass-panel { background: hsl(var(--card)); backdrop-filter: none; border-color: transparent; box-shadow: var(--clay); }
+html:not(.dark) :is(.rounded-2xl, .rounded-3xl).border { background-color: hsl(var(--card)); border-color: transparent; box-shadow: var(--clay); border-radius: 28px; }
+html:not(.dark) :is(.rounded-2xl, .rounded-3xl).border :is(.rounded-2xl, .rounded-3xl, .rounded-xl).border { background-color: hsl(var(--muted)); box-shadow: none; border-radius: 18px; }
+html:not(.dark) :is(button, a).rounded-xl.border { border-color: transparent; box-shadow: var(--clay-small); }
+html:not(.dark) :is(.bg-primary, a.bg-amber-500, button.bg-amber-500) { background-color: hsl(var(--primary)); color: #fff; box-shadow: var(--clay-accent); }
+html:not(.dark) :is(input:not([type="range"]):not([type="checkbox"]), textarea, select) { background-color: hsl(var(--muted)); border-color: transparent; box-shadow: var(--dent); }
+:is(a, button):active { transform: scale(0.98); }
+:focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Coloured text dark enough to read (4.5:1) on the light clay surfaces. */
+html:not(.dark) :is(.text-amber-400, .text-amber-500, .text-amber-600, .text-amber-700) { color: #7c4203; }
+html:not(.dark) :is(.text-orange-400, .text-orange-500, .text-orange-600, .text-orange-700) { color: #8f3408; }
+html:not(.dark) :is(.text-emerald-400, .text-emerald-500, .text-emerald-600, .text-emerald-700) { color: #05583f; }
+html:not(.dark) :is(.text-green-400, .text-green-500, .text-green-600, .text-green-700) { color: #14532d; }
+html:not(.dark) :is(.text-purple-400, .text-purple-500, .text-purple-600, .text-purple-700) { color: #5b2a9d; }
+html:not(.dark) :is(.text-indigo-400, .text-indigo-500, .text-indigo-600, .text-indigo-700) { color: #3b34a0; }
+html:not(.dark) :is(.text-blue-400, .text-blue-500, .text-blue-600, .text-blue-700) { color: #1a4796; }
+html:not(.dark) :is(.text-rose-400, .text-rose-500, .text-rose-600, .text-rose-700) { color: #9d1540; }
+html:not(.dark) :is(.text-pink-400, .text-pink-500, .text-pink-600, .text-pink-700) { color: #94195a; }
+html:not(.dark) :is(.text-red-400, .text-red-500, .text-red-600, .text-red-700) { color: #991b1b; }
+html:not(.dark) :is(.text-neutral-300, .text-neutral-400, .text-neutral-500) { color: #5b4c42; }
+html:not(.dark) :is(.text-stone-400, .text-stone-500) { color: #5b4c42; }
+html:not(.dark) .bg-clip-text { background-image: none; color: hsl(var(--primary)); }
+html:not(.dark) :is(.bg-neutral-800, .bg-neutral-900).text-white { background-color: #33241a; color: #fff; box-shadow: var(--clay-small); }
+html:not(.dark) :is(.bg-primary, a.bg-amber-500, button.bg-amber-500, button.bg-orange-500, a.bg-orange-500, button.bg-orange-600, a.bg-orange-600) { background-color: hsl(var(--primary)); color: #fff; }
+html:not(.dark) .bg-white:where(.min-h-screen, header) { background-color: hsl(var(--background)); }
+html:not(.dark) a.bg-neutral-800.text-white.border, html:not(.dark) .rounded-3xl.border a.rounded-2xl.bg-neutral-800 { background-color: #33241a; color: #fff; }

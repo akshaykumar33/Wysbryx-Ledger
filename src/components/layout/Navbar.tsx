@@ -53,6 +53,7 @@ export function Navbar() {
           <Tooltip content="Press Cmd+K to open global search">
             <button
               onClick={() => setCmdOpen(true)}
+              aria-label="Search"
               className="flex items-center gap-2 p-2 sm:px-3 sm:py-2 rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white/80 dark:bg-neutral-900/80 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all text-xs shadow-xs"
             >
               <Search className="w-3.5 h-3.5 text-primary" />
@@ -72,12 +73,13 @@ export function Navbar() {
           {/* Switch to World 1 Action Button */}
           <Link
             href="/ai-eval"
+            aria-label="Switch to AI evaluation"
             data-tour="world-switch-btn"
             className="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 text-xs font-mono font-bold transition-all shadow-xs"
             title="Switch to World 1: AI Evaluation Engine"
           >
             <Bot className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-            <span className="hidden sm:inline">Switch to World 1</span>
+            <span className="hidden sm:inline">AI evaluation</span>
           </Link>
 
           <TourTriggerButton variant="icon" />
