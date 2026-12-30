@@ -47,15 +47,16 @@ export function CustomSelect({
   return (
     <SelectPrimitive.Root value={value} onValueChange={onChange} disabled={disabled}>
       <SelectPrimitive.Trigger
+        aria-label={selectedOption ? selectedOption.label : placeholder}
         className={cn(
-          "flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md text-xs font-medium text-neutral-900 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800/80 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 shadow-sm transition-all cursor-pointer group disabled:opacity-50",
+          "flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md text-xs font-medium text-neutral-900 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800/80 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm transition-all cursor-pointer group disabled:opacity-50",
           className
         )}
       >
         <SelectPrimitive.Value placeholder={placeholder}>
           {selectedOption ? (
             <div className="flex items-center gap-2 truncate">
-              {selectedOption.icon || (showAppleIcon && <AppleIcon className="w-3.5 h-3.5 text-cyan-400" />)}
+              {selectedOption.icon || (showAppleIcon && <AppleIcon className="w-3.5 h-3.5 text-primary" />)}
               <span className="truncate">{selectedOption.label}</span>
             </div>
           ) : (
@@ -78,10 +79,10 @@ export function CustomSelect({
               <SelectPrimitive.Item
                 key={opt.value}
                 value={opt.value}
-                className="relative flex items-center justify-between px-3 py-2.5 rounded-xl text-xs text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 focus:bg-neutral-100 dark:focus:bg-neutral-800/80 focus:outline-none cursor-pointer font-medium select-none data-[state=checked]:font-semibold data-[state=checked]:bg-cyan-500/10 data-[state=checked]:text-cyan-400 transition-colors group"
+                className="relative flex items-center justify-between px-3 py-2.5 rounded-xl text-xs text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 focus:bg-neutral-100 dark:focus:bg-neutral-800/80 focus:outline-none cursor-pointer font-medium select-none data-[state=checked]:font-semibold data-[state=checked]:bg-primary/10 data-[state=checked]:text-primary transition-colors group"
               >
                 <div className="flex items-center gap-2 truncate">
-                  {opt.icon || (showAppleIcon && <AppleIcon className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" />)}
+                  {opt.icon || (showAppleIcon && <AppleIcon className="w-3.5 h-3.5 text-primary group-hover:scale-110 transition-transform" />)}
                   <div className="truncate">
                     <div>{opt.label}</div>
                     {opt.sublabel && (
@@ -90,7 +91,7 @@ export function CustomSelect({
                   </div>
                 </div>
                 <SelectPrimitive.ItemIndicator>
-                  <Check className="w-3.5 h-3.5 text-cyan-400" />
+                  <Check className="w-3.5 h-3.5 text-primary" />
                 </SelectPrimitive.ItemIndicator>
               </SelectPrimitive.Item>
             ))}
